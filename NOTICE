@@ -1,0 +1,163 @@
+oqp34-small-scenarios
+Copyright 2026 Brett Kuprel
+
+This product is built on oqp34-lean by Zayn Blore, repository https://github.com/zblore/oqp34-lean
+at commit d991cc4e8455b649a28aba074c483db08861b991 (Copyright 2026 Zayn Blore, Apache License
+2.0). That library is included, ported from Lean 4.36.0 to Lean 4.38.0-rc2. Its NOTICE file is
+kept, unchanged, at the end of this file.
+
+Files of oqp34-lean that were changed here. Each says so in its header. The other files under
+OQP34/ are unchanged. The root file OQP34.lean, Challenge.lean, Solution.lean, the audit files and
+the documents of oqp34-lean are not included:
+
+- OQP34/Coxeter.lean: five lemma names replaced by the names used in Mathlib v4.38.0-rc2,
+  arguments removed from four simp calls, the linter for unused section variables switched off.
+- OQP34/Lagrange.lean: one argument removed from a simp call, the same linter switched off.
+- OQP34/Extraction.lean and OQP34/ThreeProjections.lean: one lemma name replaced in each
+  (continuous_subtype_val by continuous_subtypeVal, spectrum.nonempty by
+  Complex.nonempty_spectrum).
+- OQP34/Family.lean: one argument removed from a simp call.
+- OQP34/PaperLib/ApproxSubsetCommuting.lean: its two Tau Ceti imports replaced by the two files
+  under OQP34X/Vendor/ named below; three proof lines adapted to Mathlib v4.38.0-rc2.
+- OQP34/PaperLib/Intervals.lean: one Tau Ceti import replaced by three imports.
+- OQP34/Realisation.lean: the part on entrywise conjugation and the maximally entangled state was
+  moved to the new file OQP34/MaxEnt.lean, with the proofs unchanged. There
+  isCompletePVMSystem_conjHom is stated for any setting and outcome types.
+
+So the sentence "their proofs and docstrings are unchanged" of the oqp34-lean notice below holds
+for the PaperLib copies as distributed in oqp34-lean. Two of them were changed here, as listed.
+
+New files of this project. Each says in its header what it copies or adapts and what is new:
+
+- OQP34/MaxEnt.lean: split out of OQP34/Realisation.lean of oqp34-lean, as said above.
+- OQP34X/Bridge.lean and OQP34X/General.lean: the proofs are those of theorems of
+  OQP34/MoreSettings.lean and OQP34/MoreParties.lean of oqp34-lean, with the two-party theorem
+  replaced by a hypothesis.
+- OQP34X/Two3/Witness.lean, Extraction.lean, Realisation.lean and Theorem.lean: adapted from
+  OQP34/Witness.lean, Extraction.lean, Realisation.lean and TheoremA.lean of oqp34-lean.
+- OQP34X/Three2/Witness.lean, Extraction.lean, Realisation.lean and Theorem.lean: they follow the
+  same four files of oqp34-lean. Extraction.lean copies helper lemmas from OQP34/Extraction.lean.
+- Solution.lean: the form of isSemialgebraicTables_iff and of the proofs follows Solution.lean of
+  oqp34-lean.
+- PROOF.md: the written proof. It follows the outline of PROOF.md of oqp34-lean and uses two of
+  its results: the rationality lemma (Lemma Q) and the ladder (in Lemma R).
+
+This product includes code adapted from Google DeepMind's formalization of M. Gao, Z. Ji and
+C. Liu, "Quantum Behaviors Are Not Semialgebraic" (arXiv:2609.18865), repository
+https://github.com/google-deepmind/formal-papers-2026 at commit
+74af66e0efa81b88015ad1a417c9749fe05e2636, licensed under the Apache License 2.0. This is in
+addition to the code named in the oqp34-lean notice below:
+
+- OQP34X/Three2/FourProjections.lean: a cut-down copy of
+  arxiv/2609.18865/Papers/arxiv_2609_18865/FourProjections.lean, with Input4 (from Models.lean)
+  and discreteAlpha, discreteAlpha_def and discreteAlpha_mem_Ioo (from QuadraticCurve.lean)
+  inlined. The header of the file lists what was cut. One proof step was replaced (hex_pos in
+  exists_discreteAlpha_of_sum_four_projections). Three declarations were added at the end:
+  exists_rat_of_mem_krsParameterSet, four_projections_sum_rational and
+  exists_four_real_projections. The namespace is OQP34X.
+- OQP34X/Two3/Extraction.lean and OQP34X/Three2/Extraction.lean: through OQP34/Extraction.lean of
+  oqp34-lean, the restriction to the closed span of Bob-words follows
+  exists_four_projections_of_synchronous_cqc_witnessF_zero (from ExactSlice.lean).
+
+The files of that formalization carry this notice, kept here:
+
+   Source paper attribution (adapted work):
+   Adapted (AI-generated Lean 4 formalization) from: Minbo Gao, Zhengfeng Ji, Chenghua Liu,
+   "Quantum Behaviors Are Not Semialgebraic", arXiv:2609.18865 (v1),
+   https://arxiv.org/abs/2609.18865. Original paper copyright (c) 2026 the author(s), licensed
+   under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without warranties
+   (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
+   statements and proofs translated and formalized in Lean 4; no endorsement by the original
+   authors is implied. See README.md.
+
+README.md in that notice is the README of the formalization (arxiv/2609.18865/README.md). It
+gives this attribution of the paper. Title: "Quantum Behaviors Are Not Semialgebraic". Authors:
+Minbo Gao, Zhengfeng Ji, Chenghua Liu. Copyright (c) 2026 Minbo Gao, Zhengfeng Ji, Chenghua Liu,
+retained under CC BY 4.0. Source: https://arxiv.org/abs/2609.18865 (arXiv:2609.18865v1). Licence
+of the paper: Creative Commons Attribution 4.0 International,
+https://creativecommons.org/licenses/by/4.0/ (legal code:
+https://creativecommons.org/licenses/by/4.0/legalcode). The paper is provided as-is, without
+warranties of any kind. The Lean modules of that formalization are an AI-generated formalization
+adapted from the preprint; the file named above was cut down and changed again here. No
+endorsement by or affiliation with the authors or copyright holders is implied.
+
+This product includes code copied from Tau Ceti, repository
+https://github.com/TauCetiProject/TauCeti at revision d91980bdc255e6e50506be147ad9bcb88eb9fcc0
+(the revision that oqp34-lean depends on), Copyright (c) 2026 The Tau Ceti contributors, licensed
+under the Apache License 2.0:
+
+- OQP34X/Vendor/GNSBasic.lean: gnsVector, gnsVector_def, gnsNonUnitalStarAlgHom_apply_gnsVector,
+  inner_gnsVector_coe, norm_gnsVector_sq and norm_gnsVector, in the namespace PositiveLinearMap
+  (from TauCeti/Analysis/CStarAlgebra/GNS/Basic.lean, section Unital).
+- OQP34X/Vendor/HilbertSum.lean: lp.adjoint_mapCLM
+  (from TauCeti/Analysis/InnerProductSpace/HilbertSum.lean).
+
+Only these declarations are kept. The imports are replaced by Mathlib modules, and the module
+docstrings and the header notes are new.
+
+This product includes definitions copied from formal-conjectures, repository
+https://github.com/google-deepmind/formal-conjectures at commit
+15bd5c6c7ce128f62e04c2862108ca4358e4c0e3, Copyright 2026 The Formal Conjectures Authors, licensed
+under the Apache License 2.0:
+
+- Challenge.lean and OQP34X/Statement.lean: the definition IsSemialgebraic
+  (from FormalConjecturesForMathlib/Algebra/MvPolynomial/Semialgebraic.lean) and the definitions
+  of the namespace OpenQuantumProblem34
+  (from FormalConjectures/OpenQuantumProblems/34.lean), unchanged. The import is replaced by
+  Mathlib, the module docstrings are new, and the theorems of that file are left out. The
+  statements of Challenge.lean are new. Two of them are the negations of the statements
+  oqp_34.variants.three_settings_two_outcomes and oqp_34.variants.two_settings_three_outcomes of
+  that file, and they carry the same names.
+
+This product depends on Mathlib (https://github.com/leanprover-community/mathlib4) and on Tau
+Ceti (https://github.com/TauCetiProject/TauCeti), both under the Apache License 2.0.
+
+----------------------------------------------------------------------------------------------
+The NOTICE file of oqp34-lean at commit d991cc4e8455b649a28aba074c483db08861b991, unchanged:
+----------------------------------------------------------------------------------------------
+
+oqp34-lean
+Copyright 2026 Zayn Blore
+
+This product includes code adapted from Google DeepMind's formalization of
+M. Gao, Z. Ji and C. Liu, "Quantum Behaviors Are Not Semialgebraic" (arXiv:2609.18865),
+repository https://github.com/google-deepmind/formal-papers-2026 at commit
+74af66e0efa81b88015ad1a417c9749fe05e2636, licensed under the Apache License 2.0:
+
+- OQP34/Defs.lean: behaviorFlattenEquiv, IsSynchronous, IsSemialgebraicBehaviorSet
+  (from Models.lean and QuadraticCurve.lean).
+- OQP34/ThreeProjections.lean: mem_spectrum_sub_of_eq_smul_sub,
+  nontrivial_clm_of_nontrivial (from FourProjections.lean).
+- OQP34/Extraction.lean: the restriction to the closed span of Bob-words follows
+  exists_four_projections_of_synchronous_cqc_witnessF_zero (from ExactSlice.lean).
+
+Each file says what was copied or adapted and what was changed. The files of that formalization
+carry this notice, kept here:
+
+   Source paper attribution (adapted work):
+   Adapted (AI-generated Lean 4 formalization) from: Minbo Gao, Zhengfeng Ji, Chenghua Liu,
+   "Quantum Behaviors Are Not Semialgebraic", arXiv:2609.18865 (v1),
+   https://arxiv.org/abs/2609.18865. Original paper copyright (c) 2026 the author(s), licensed
+   under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without warranties
+   (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
+   statements and proofs translated and formalized in Lean 4; no endorsement by the original
+   authors is implied.
+
+It also includes code copied from PaperLib (Copyright 2026 The PaperLib contributors),
+repository https://github.com/google-deepmind/formal-papers, tag v4.36.0, commit
+73c76b4ba5589d4214cc55baeacc7d3984d29c86, licensed under the Apache License 2.0:
+
+- OQP34/PaperLib/QuantumCorrelations.lean: the two-party correlation sets C_q, C_qa and C_qc
+  (from Analysis/OperatorAlgebraClassification/QuantumCorrelations.lean).
+- OQP34/PaperLib/ApproxSubsetCommuting.lean: C_qa is contained in C_qc
+  (from Analysis/OperatorAlgebraClassification/QwepTsirelson.lean).
+- OQP34/PaperLib/WeylCriterion.lean: the spectrum of a sum of two projections
+  (from Analysis/Spectral/WeylCriterion.lean).
+- OQP34/PaperLib/Intervals.lean: one-variable semialgebraic sets
+  (from ModelTheory/Geometric/OMinimal/IntervalAlgebra.lean, ModelTheory/OMinimality/Basic.lean
+  and ModelTheory/OMinimality/RealClosedField.lean).
+
+Only the declarations used are kept; their proofs and docstrings are unchanged.
+
+It depends on TauCeti (https://github.com/TauCetiProject/TauCeti) and Mathlib, both under the
+Apache License 2.0.

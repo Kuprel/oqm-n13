@@ -1,0 +1,20 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "OpenQuantumProblem34.oqp_34.variants.three_settings_two_outcomes_between",
+    "OpenQuantumProblem34.oqp_34.variants.three_settings_two_outcomes",
+    "OpenQuantumProblem34.oqp_34.variants.two_settings_three_outcomes_between",
+    "OpenQuantumProblem34.oqp_34.variants.two_settings_three_outcomes",
+    "OpenQuantumProblem34.oqp_34.variants.at_least_three_settings",
+    "OpenQuantumProblem34.oqp_34.variants.at_least_three_settings_closure",
+    "OpenQuantumProblem34.oqp_34.variants.at_least_three_outcomes",
+    "OpenQuantumProblem34.oqp_34.variants.at_least_three_outcomes_closure",
+    "OpenQuantumProblem34.oqp_34.variants.four_binary_settings"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

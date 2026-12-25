@@ -1,0 +1,35 @@
+name = "oqp34-small-scenarios"
+version = "0.1.0"
+defaultTargets = ["OQP34", "OQP34X", "Challenge", "Solution"]
+
+[leanOptions]
+autoImplicit = false
+relaxedAutoImplicit = false
+maxSynthPendingDepth = 3
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4.git"
+rev = "v4.38.0-rc2"
+
+# Tarski-Seidenberg theorem (semialgebraic sets are closed under projection).
+[[require]]
+name = "TauCeti"
+git = "https://github.com/TauCetiProject/TauCeti.git"
+rev = "v4.38.0-rc2"
+
+# The library of zblore/oqp34-lean, ported to Lean 4.38.0-rc2.
+[[lean_lib]]
+name = "OQP34"
+globs = ["OQP34.+"]
+
+# The new proofs.
+[[lean_lib]]
+name = "OQP34X"
+globs = ["OQP34X.+"]
+
+[[lean_lib]]
+name = "Challenge"
+
+[[lean_lib]]
+name = "Solution"

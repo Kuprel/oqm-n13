@@ -1,0 +1,380 @@
+version: "v0.4"
+
+project:
+  name: "Quantum correlations with three binary or two ternary measurements are not semialgebraic (Open Quantum Problem 34)"
+  description: >-
+    A machine-checked proof about sets of quantum correlations in Bell experiments. Each party
+    chooses one of its settings and gets one of its outcomes, and the joint probabilities form a
+    table. Cq is the set of tables of finite-dimensional tensor-product strategies, Cqa its closure,
+    and Cqc the set of tables of commuting-operator strategies, with projective measurements and
+    unit vectors, as defined in Google DeepMind's formal-conjectures repository. Open Quantum
+    Problem 34 of the IQOQI Vienna list asks whether Cqa is semialgebraic in every scenario. It was
+    known that it is for two settings and two outcomes per party, and that it is not when two
+    parties have at least 4 settings and 2 outcomes each (Gao, Ji and Liu, arXiv:2609.18865) or at
+    least 3 settings and 3 outcomes each (Z. Blore, Lean proof). formal-conjectures lists the two
+    smallest remaining two-party scenarios as open: 3 settings with 2 outcomes each, and 2 settings
+    with 3 outcomes each. This project proves in Lean 4 that in both scenarios no set C with Cq
+    contained in C and C contained in Cqc is semialgebraic; in particular Cqa is not. It proves the
+    same for any number of parties, at least two, when two of them have at least 3 settings and 2
+    outcomes each, or at least 2 settings and 3 outcomes each. The earlier proofs test tables that
+    are synchronous at every setting. Here synchrony is asked at some pairs of settings only, and
+    one measurement of Bob that is not synchronised supplies the operator that was missing. The
+    proof uses Blore's library, ported to Lean 4.38, the classification of sums of four projections
+    from the Lean formalization of the paper of Gao, Ji and Liu, and the Tarski-Seidenberg theorem
+    from the Tau Ceti library. Searches on 25 December 2026 found no earlier answer for either
+    scenario; that is a search result with the limits given in the README, and no one working in
+    the field has confirmed it. The written proof and all new Lean code were produced by AI
+    (Claude), and no human has read them.
+  authors:
+    - "Brett Kuprel"
+  responsible_maintainers:
+    - "Brett Kuprel"
+  license: "Apache-2.0"
+
+sources:
+  - title: "Quantum correlations with three binary or two ternary measurements are not semialgebraic: the written proof"
+    authors:
+      - "Brett Kuprel"
+    id: "https://github.com/Kuprel/oqp34-small-scenarios"
+    type: "other"
+    location: "PROOF.md in this repository, Theorems A, B and C."
+    relationship: "formalizes"
+    author_endorsement: "participated"
+    note: >-
+      The written proof that the Lean follows; there is no paper. It was written by AI (Claude) in
+      this project and read by AI referees, not by a human. Theorems A and
+      B, for the two base scenarios, are first presented in this repository, as far as the searches
+      named in the README show. Theorem C is the step to more settings, outcomes and parties; the
+      Lean proves it in OQP34X/General.lean with the proofs of the earlier library.
+  - title: "Open Quantum Problem 34: Algebraic nature of quantum nonlocality"
+    authors:
+      - "Open Quantum Problems, IQOQI Vienna"
+    id: "https://oqp.iqoqi.oeaw.ac.at/the-geometry-of-quantum-nonlocality/"
+    type: "web discussion"
+    location: "Problem 34"
+    relationship: "background"
+    author_endorsement: "not-contacted"
+    note: >-
+      The problem this bears on. It is posed for general measurements and density operators. With
+      the standard passage to projective measurements and unit vectors, which is cited and not
+      formalised, the theorems answer it in the negative for the scenarios they cover.
+  - title: "Open Quantum Problem 34 in formal-conjectures"
+    authors:
+      - "The Formal Conjectures Authors"
+    id: "https://github.com/google-deepmind/formal-conjectures/blob/15bd5c6c7ce128f62e04c2862108ca4358e4c0e3/FormalConjectures/OpenQuantumProblems/34.lean"
+    type: "other"
+    location: "Statements oqp_34.variants.three_settings_two_outcomes and oqp_34.variants.two_settings_three_outcomes."
+    relationship: "background"
+    author_endorsement: "not-contacted"
+    note: >-
+      The Lean statement of the problem. At this commit the file marks the two scenarios as open
+      questions, in the form IsSemialgebraicTables (Cqa ..), and says that no answer is known. The
+      definitions of Challenge.lean are copied from it. Two of the statements proved here are the
+      negations of these two questions. One, oqp_34.variants.four_binary_settings, is copied from
+      the file, where it is marked solved. The other six are not in the file. The file has no
+      proofs.
+  - title: "Quantum Behaviors Are Not Semialgebraic"
+    authors:
+      - "Minbo Gao"
+      - "Zhengfeng Ji"
+      - "Chenghua Liu"
+    id: "arXiv:2609.18865"
+    type: "paper"
+    location: "arXiv:2609.18865 v1 (September 2026)"
+    relationship: "adapts"
+    author_endorsement: "not-contacted"
+    note: >-
+      Proves that the two-party sets are not semialgebraic when both parties have at least 4
+      settings and at least 2 outcomes. The method here is theirs: a test polynomial, synchronous
+      tables and the Tarski-Seidenberg theorem. The difference is that they ask for synchrony at
+      every setting, and here it is asked at some pairs of settings only, so that one measurement of
+      Bob can take the place of the fourth projection. The classification of sums of four
+      projections and the explicit matrices are taken from the Lean formalization of this paper
+      (see related_formalizations). Their result for four binary settings, as formal-conjectures
+      states it, is a case of the theorems proved here; the proof here reaches it through the
+      scenario with three binary settings and does not follow theirs. The paper was not read again
+      for this metadata; what is said about it follows the documentation of that formalization, of
+      zblore/oqp34-lean and of formal-conjectures.
+  - title: "Quantum correlations with 3 settings and 3 outcomes are not semialgebraic: the written proof"
+    authors:
+      - "Zayn Blore"
+    id: "https://github.com/zblore/oqp34-lean"
+    type: "other"
+    location: "PROOF.md at commit d991cc4e8455b649a28aba074c483db08861b991, Theorems A and B."
+    relationship: "adapts"
+    author_endorsement: "not-contacted"
+    note: >-
+      The case of at least 3 settings and 3 outcomes. The proof here for 2 settings and 3 outcomes
+      uses its operator theory unchanged: for three operators with spectrum in {0, 1, 2} whose sum
+      is a scalar, the scalar is rational, and the values 3 - 1/m occur. The test is changed:
+      synchrony at one pair of settings, and Bob's second measurement as the third operator. Both
+      new proofs follow its outline (test polynomial, closed span of Bob-words, projection to the
+      axis of the parameter), and the step to more settings, outcomes and parties is its argument.
+      Its Lean library is included here; see related_formalizations. That written proof says that
+      the operator theory is classical and credits it to Kruglyak, Rabanovich and Samoilenko, to
+      Mellit, Rabanovich and Samoilenko (Funct. Anal. Appl. 38(2), 157-160, 2004, Theorem 3), to
+      Ostrovskyi, and to Ostrovskyi and Samoilenko; those papers were not read for this metadata.
+  - title: "On sums of projections"
+    authors:
+      - "S. A. Kruglyak"
+      - "V. I. Rabanovich"
+      - "Yu. S. Samoilenko"
+    id: "doi:10.1023/A:1020193804109"
+    type: "paper"
+    location: "Funct. Anal. Appl. 36, 182-195 (2002)"
+    relationship: "background"
+    author_endorsement: "not-contacted"
+    note: >-
+      PROOF.md cites this paper for the list of numbers that are sums of four orthogonal
+      projections on a nonzero Hilbert space: 0, 1, 2, 3, 4 and 2 - 2/m, 2 + 2/m for m at least 3.
+      The Lean proof of the list is the one in the formalization of Gao, Ji and Liu, cut down in
+      OQP34X/Three2/FourProjections.lean. The paper was not read for this metadata; the reference
+      is taken from the metadata of zblore/oqp34-lean.
+  - title: "Estimating quantum chromatic numbers"
+    authors:
+      - "V. I. Paulsen"
+      - "S. Severini"
+      - "D. Stahlke"
+      - "I. G. Todorov"
+      - "A. Winter"
+    id: "arXiv:1407.6918"
+    type: "paper"
+    location: "J. Funct. Anal. 270, 2188-2222 (2016). Section 2."
+    relationship: "background"
+    author_endorsement: "not-contacted"
+    note: >-
+      Cited for the step from general to projective measurements for two parties, which is not
+      formalised here. The reference is taken from the documentation of zblore/oqp34-lean; the
+      paper was not read for this metadata.
+
+related_formalizations:
+  - id: "https://github.com/google-deepmind/formal-conjectures/blob/15bd5c6c7ce128f62e04c2862108ca4358e4c0e3/FormalConjectures/OpenQuantumProblems/34.lean"
+    relationship: "builds-on"
+    note: >-
+      Challenge.lean and OQP34X/Statement.lean copy the definitions of this file and the definition
+      of semialgebraic set it uses, unchanged. The statements
+      oqp_34.variants.three_settings_two_outcomes and oqp_34.variants.two_settings_three_outcomes
+      are open questions there, and their negations are proved here under the same names. The
+      statement oqp_34.variants.four_binary_settings is copied from it unchanged.
+  - id: "https://github.com/zblore/oqp34-lean/tree/d991cc4e8455b649a28aba074c483db08861b991"
+    relationship: "adapts"
+    note: >-
+      Lean proof for at least 3 settings and 3 outcomes (registry entry PALOMAR-2026-12-21-000059).
+      The whole library is included under OQP34/, ported from Lean 4.36 to Lean 4.38.0-rc2 with
+      small edits in eight files and one new file split off. The new files under OQP34X/ adapt its
+      files Witness, Extraction, Realisation, TheoremA, MoreSettings and MoreParties, and use its
+      rationality lemma and its ladder unchanged. NOTICE lists the changes.
+  - id: "https://github.com/google-deepmind/formal-papers-2026/tree/74af66e0efa81b88015ad1a417c9749fe05e2636/arxiv/2609.18865"
+    relationship: "adapts"
+    note: >-
+      Lean formalization of the paper of Gao, Ji and Liu. OQP34X/Three2/FourProjections.lean is a
+      cut-down copy of its file FourProjections.lean: the classification of sums of four projections
+      and the explicit matrices. One proof step was replaced and three declarations were added. Its
+      theorems about four settings are not used.
+  - id: "https://github.com/google-deepmind/formal-papers/tree/73c76b4ba5589d4214cc55baeacc7d3984d29c86"
+    relationship: "adapts"
+    note: >-
+      PaperLib. zblore/oqp34-lean copies four of its files, with only the declarations it uses, into
+      OQP34/PaperLib/: the two-party sets C_q, C_qa and C_qc, the inclusion of C_qa in C_qc, the
+      spectrum of a sum of two projections, and one-variable semialgebraic sets. Two of these copies
+      were edited here for the port.
+  - id: "https://github.com/TauCetiProject/TauCeti"
+    relationship: "builds-on"
+    note: >-
+      Semialgebraic sets and the Tarski-Seidenberg theorem are imported from the tag v4.38.0-rc2 of
+      this library. Seven declarations from two files of its older revision
+      d91980bdc255e6e50506be147ad9bcb88eb9fcc0 are copied into OQP34X/Vendor/. The definition of
+      semialgebraic set in Challenge.lean does not depend on this library.
+  - id: "https://github.com/liuchliuch/nonsemialgebraic-quantum-behaviors-lean"
+    relationship: "independent"
+    note: >-
+      Another Lean formalization of the paper of Gao, Ji and Liu, with its own definitions. It is
+      not used here and was not read for this metadata; it is listed because the two earlier
+      projects list it.
+  - id: "https://github.com/Kuprel/fc-proofs/tree/main/oqp34-two-binary-settings"
+    relationship: "independent"
+    note: >-
+      Lean proof, with the same definitions, that Cqa is semialgebraic for any number of parties
+      with two settings and two outcomes each. It is not used here.
+
+classification:
+  arxiv:
+    - "quant-ph"
+    - "math.OA"
+    - "math.AG"
+  msc2020:
+    - "81P40"
+    - "14P10"
+
+status:
+  scope: >-
+    Nine theorems are compared. oqp_34.variants.three_settings_two_outcomes_between: for two
+    parties with 3 settings and 2 outcomes each, no set of tables C with Cq contained in C and C
+    contained in Cqc is semialgebraic. oqp_34.variants.three_settings_two_outcomes: in that scenario
+    Cqa is not semialgebraic. oqp_34.variants.two_settings_three_outcomes_between and
+    oqp_34.variants.two_settings_three_outcomes: the same for two parties with 2 settings and 3
+    outcomes each. oqp_34.variants.at_least_three_settings and its closure form: the same for any
+    number of parties, at least two, with nonempty finite sets of settings and outcomes, when two of
+    the parties have at least 3 settings and at least 2 outcomes each.
+    oqp_34.variants.at_least_three_outcomes and its closure form: the same when two of the parties
+    have at least 2 settings and at least 3 outcomes each. The two closure forms for many parties
+    take the sets of settings and outcomes in Type. oqp_34.variants.four_binary_settings: the
+    statement of that name in formal-conjectures, two parties with 4 settings and 2 outcomes each;
+    it is a case of oqp_34.variants.at_least_three_settings. Strategies use projective measurements
+    and unit vectors, as in the formal-conjectures file. Not covered: general measurements and
+    density operators; scenarios without two parties that both have at least 3 settings and 2
+    outcomes and without two parties that both have at least 2 settings and 3 outcomes, for example
+    one party with 3 settings and 2 outcomes and the other with 2 settings and 3 outcomes. No
+    description of the sets is given.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+    - "propext"
+    - "Classical.choice"
+    - "Quot.sound"
+  main_results:
+    - declaration: "OpenQuantumProblem34.oqp_34.variants.three_settings_two_outcomes_between"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+    - declaration: "OpenQuantumProblem34.oqp_34.variants.three_settings_two_outcomes"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+    - declaration: "OpenQuantumProblem34.oqp_34.variants.two_settings_three_outcomes_between"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+    - declaration: "OpenQuantumProblem34.oqp_34.variants.two_settings_three_outcomes"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+    - declaration: "OpenQuantumProblem34.oqp_34.variants.at_least_three_settings"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+    - declaration: "OpenQuantumProblem34.oqp_34.variants.at_least_three_settings_closure"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+    - declaration: "OpenQuantumProblem34.oqp_34.variants.at_least_three_outcomes"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+    - declaration: "OpenQuantumProblem34.oqp_34.variants.at_least_three_outcomes_closure"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+    - declaration: "OpenQuantumProblem34.oqp_34.variants.four_binary_settings"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+  gaps: >-
+    No human has read the Lean code, the statements or the written proof. The step from general
+    measurements and density operators to projective measurements and unit vectors is cited and not
+    formalised. The sorry marks in Challenge.lean are the statements to be proved; the count of zero
+    is for the proof.
+
+automation:
+  methods:
+    - method: "agent"
+      models:
+        - "Claude (Anthropic), claude-fable-5-2"
+      framework: "Claude Code"
+      tool_setup: >-
+        Brett Kuprel directed the project and is the human author and maintainer. Claude chose the
+        problem from the formal-conjectures list, found the proof and wrote the
+        written proof, all new Lean code, the port of the earlier library to Lean 4.38.0-rc2 and
+        this metadata, with several agents working on separate files, on 25 December 2026. Other
+        Claude agents refereed the written proof, tested it numerically and searched for earlier
+        answers.
+  spend_usd: "not available"
+  notes: "The written proof, all new Lean code and the statements that are not copied are AI-written."
+
+fidelity:
+  divergences: >-
+    None in the copied definitions. The two statements of formal-conjectures are open questions of
+    the form IsSemialgebraicTables (Cqa ..); the statements proved here under the same names are
+    their negations. oqp_34.variants.four_binary_settings is stated as in that file. The other six
+    statements are not in that file. PROOF.md states Theorems A and B for two parties in the usual
+    notation p(a,b|x,y); the Lean proves them for the two-party sets of the earlier library and
+    passes to the definitions of formal-conjectures with two parties in OQP34X/Bridge.lean. Open
+    Quantum Problem 34 is posed for general measurements and density operators; the Lean uses
+    projective measurements and unit vectors.
+
+review:
+  status: "self-assessed"
+  reviewers: []
+  notes: >-
+    Checks by AI only: a build of every module with Lean 4.38.0-rc2 and warnings as errors, axiom
+    checks of the nine theorems, a kernel replay with con-ron and one with Lean's own checker, a
+    comparison of the statements and of every constant they use between Challenge and Solution, a
+    text comparison of the copied definitions with the formal-conjectures file, AI referees of the
+    written proof with numerical tests, AI audits of the Lean statements, and two searches for
+    earlier answers. No human review is claimed.
+
+alignment:
+  namespace: "OpenQuantumProblem34"
+  statements:
+    - source: >-
+        PROOF.md, Theorem B: for two parties with 3 settings and 2 outcomes each, no set C with C_q
+        contained in C and C contained in C_qc is semialgebraic.
+      lean: "OpenQuantumProblem34.oqp_34.variants.three_settings_two_outcomes_between"
+      module: "Solution"
+      status: "proved"
+    - source: >-
+        The closure C_qa is not semialgebraic for two parties with 3 settings and 2 outcomes each
+        (the negation of the open question oqp_34.variants.three_settings_two_outcomes of
+        formal-conjectures).
+      lean: "OpenQuantumProblem34.oqp_34.variants.three_settings_two_outcomes"
+      module: "Solution"
+      status: "proved"
+    - source: >-
+        PROOF.md, Theorem A: for two parties with 2 settings and 3 outcomes each, no set C with C_q
+        contained in C and C contained in C_qc is semialgebraic.
+      lean: "OpenQuantumProblem34.oqp_34.variants.two_settings_three_outcomes_between"
+      module: "Solution"
+      status: "proved"
+    - source: >-
+        The closure C_qa is not semialgebraic for two parties with 2 settings and 3 outcomes each
+        (the negation of the open question oqp_34.variants.two_settings_three_outcomes of
+        formal-conjectures).
+      lean: "OpenQuantumProblem34.oqp_34.variants.two_settings_three_outcomes"
+      module: "Solution"
+      status: "proved"
+    - source: >-
+        For any number of parties, at least two, of which two have at least 3 settings and at least
+        2 outcomes each, no set C with C_q contained in C and C contained in C_qc is semialgebraic.
+      lean: "OpenQuantumProblem34.oqp_34.variants.at_least_three_settings"
+      module: "Solution"
+      status: "proved"
+    - source: "In the same scenarios the closure C_qa is not semialgebraic."
+      lean: "OpenQuantumProblem34.oqp_34.variants.at_least_three_settings_closure"
+      module: "Solution"
+      status: "proved"
+    - source: >-
+        For any number of parties, at least two, of which two have at least 2 settings and at least
+        3 outcomes each, no set C with C_q contained in C and C contained in C_qc is semialgebraic.
+      lean: "OpenQuantumProblem34.oqp_34.variants.at_least_three_outcomes"
+      module: "Solution"
+      status: "proved"
+    - source: "In the same scenarios the closure C_qa is not semialgebraic."
+      lean: "OpenQuantumProblem34.oqp_34.variants.at_least_three_outcomes_closure"
+      module: "Solution"
+      status: "proved"
+    - source: >-
+        Gao, Ji and Liu, Corollary S8, as formal-conjectures states it: for two parties with four
+        binary settings each, no set C with C_q contained in C and C contained in C_qc is
+        semialgebraic.
+      lean: "OpenQuantumProblem34.oqp_34.variants.four_binary_settings"
+      module: "Solution"
+      status: "proved"
