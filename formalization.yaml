@@ -289,6 +289,7 @@ automation:
     - method: "agent"
       models:
         - "Claude (Anthropic), claude-fable-5-2"
+        - "Claude (Anthropic), claude-opus-5-6"
       framework: "Claude Code"
       tool_setup: >-
         Brett Kuprel directed the project and is the human author and maintainer. Claude chose the
@@ -296,7 +297,8 @@ automation:
         written proof, all new Lean code, the port of the earlier library to Lean 4.38.0-rc2 and
         this metadata, with several agents working on separate files, on 25 December 2026. Other
         Claude agents refereed the written proof, tested it numerically and searched for earlier
-        answers.
+        answers. All of this was done with Claude Fable 5.2. Claude Opus 5.6 made the last wording
+        corrections and handled the submission.
   spend_usd: "not available"
   notes: "The written proof, all new Lean code and the statements that are not copied are AI-written."
 

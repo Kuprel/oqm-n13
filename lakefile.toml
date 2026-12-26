@@ -1,4 +1,4 @@
-name = "oqp34-small-scenarios"
+name = "OQP34Small"
 version = "0.1.0"
 defaultTargets = ["OQP34", "OQP34X", "Challenge", "Solution"]
 

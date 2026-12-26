@@ -23,11 +23,12 @@ joint probabilities of the outcomes for every choice of settings. For two partie
 sets given by polynomial equations and inequalities in the entries.
 
 Open Quantum Problem 34 of the IQOQI Vienna list asks whether `C_qa` is semialgebraic. Known
-before: yes when every party has two settings and two outcomes (Tsirelson 1980, Masanes 2005); no
-for two parties with at least 4 settings and 2 outcomes each (Gao, Ji and Liu, arXiv:2609.18865);
-no for at least 3 settings and 3 outcomes each (Z. Blore, Lean proof in the repository
-zblore/oqp34-lean). Google DeepMind's formal-conjectures lists the two smallest remaining cases as
-open: 3 settings with 2 outcomes, and 2 settings with 3 outcomes.
+before: yes when every party has two settings and two outcomes (B. S. Cirel'son, Lett. Math. Phys.
+4, 93–100, 1980, for two parties; Ll. Masanes, arXiv:quant-ph/0512100, for any number); no for two
+parties with at least 4 settings and 2 outcomes each (Gao, Ji and Liu, arXiv:2609.18865); no when
+two of the parties have at least 3 settings and 3 outcomes each (Z. Blore, Lean proof in the
+repository zblore/oqp34-lean). Google DeepMind's formal-conjectures lists two further cases as
+open, for two parties: 3 settings with 2 outcomes each, and 2 settings with 3 outcomes each.
 
 **Theorem A.** For two parties with 2 settings and 3 outcomes each, no set `C` of tables with
 `C_q ⊆ C ⊆ C_qc` is semialgebraic.
@@ -42,13 +43,17 @@ Then no set `C` of tables with `C_q ⊆ C ⊆ C_qc` is semialgebraic.
 
 In particular `C_q`, `C_qa` and `C_qc` are not semialgebraic in these scenarios. The scenarios of
 the two earlier negative results are among those of Theorem C. For two parties with the same
-number `s` of settings and the same number `k` of outcomes the question is now settled: `C_qa`
-is semialgebraic exactly when `s ≤ 2` and `k ≤ 2`, or `s = 1`, or `k = 1`. (With one setting the
-set is a simplex and with one outcome it is a point.) Theorem C says nothing about a scenario
-in which no two parties satisfy its hypothesis. Some of these scenarios are settled, for example
-two settings and two outcomes for every party, where the answer is yes. For others we know of
-no answer. An example is two parties where Alice has 3 settings with 2 outcomes and Bob has 2
-settings with 3 outcomes.
+number `s` of settings and the same number `k` of outcomes this settles whether `C_qa` is
+semialgebraic in the sense defined above: it is exactly when `s ≤ 2` and `k ≤ 2`, or `s = 1`, or
+`k = 1`. The positive half is not proved here: the case `s = k = 2` is the cited result, with one
+setting the set is the simplex of all probability tables, and with one outcome it is a point. The
+problem page asks for a finite list of inequalities `f ≥ 0`. A set given by such a list is
+semialgebraic, so the negative answers hold for that form too.
+
+Theorem C says nothing about a scenario in which no two parties satisfy its hypothesis. Some of
+these scenarios are settled, for example two settings and two outcomes for every party, where the
+answer is yes. For others we know of no answer. An example is two parties where Alice has 3
+settings with 2 outcomes and Bob has 2 settings with 3 outcomes.
 
 The problem is posed for general measurements and density operators. They give the same closure
 by standard arguments (dilation of the measurements, purification of the state), which are not
@@ -67,8 +72,10 @@ in the formalization of Gao, Ji and Liu), so that test cannot work there.
 
 Here synchrony is asked only at some pairs of settings, and one measurement of Bob that is not
 synchronised supplies the missing operator. On the closed span of the vectors that Bob's
-operators make from `ψ`, that measurement acts as an operator built from Alice's operators, and
-the old relations appear with one term taken from Bob.
+operators make from `ψ`, that measurement gives an operator which is also a combination of
+Alice's operators and a scalar, and the old relations appear with one term taken from Bob. (This
+operator sends `Wψ` to `W B ψ` for every word `W` in Bob's operators, where `B` is Bob's
+operator. It is in general not the restriction of `B` to the span.)
 
 ## Lemma S (synchrony at one pair of settings)
 
@@ -205,9 +212,9 @@ Proof. There are four real symmetric idempotent `m × m` matrices `R_0, …, R_3
 ## Proof of Theorem C (larger scenarios, more parties)
 
 **Two parties, larger alphabets.** Let the small scenario have settings `X₀`, `Y₀` and outcomes
-`A₀`, `B₀`, and the large one `X`, `Y`, `A`, `B`, each set at least as large. Choose injections
-`j_X : X₀ → X`, `j_Y : Y₀ → Y`, `k_A : A₀ → A`, `k_B : B₀ → B` and left inverses `σ_X`, `σ_Y`,
-`m_A`, `m_B` (so `σ_X j_X = id`, and so on). Define a map `π` from large tables to small tables:
+`A₀`, `B₀`, all nonempty, and the large one `X`, `Y`, `A`, `B`, each set at least as large. Choose
+injections `j_X : X₀ → X`, `j_Y : Y₀ → Y`, `k_A : A₀ → A`, `k_B : B₀ → B` and left inverses
+`σ_X`, `σ_Y`, `m_A`, `m_B` (so `σ_X j_X = id`, and so on). Define a map `π` from large tables to small tables:
 
     (π p)(a₀, b₀ | x₀, y₀) = Σ_{m_A(a) = a₀, m_B(b) = b₀} p(a, b | j_X x₀, j_Y y₀).
 
@@ -216,11 +223,14 @@ It keeps the settings in the image of the injections and merges outcomes.
 1. `π` is linear, so the image of a semialgebraic set under `π` is semialgebraic
    (Tarski–Seidenberg).
 2. `π(C_qc) ⊆ C_qc`: in a commuting-operator strategy use the measurements
-   `E'(x₀, a₀) = Σ_{m_A(a) = a₀} E(j_X x₀, a)`, and the same for Bob. Sums of orthogonal
-   projections of one measurement are projections, and they commute with Bob's.
+   `E'(x₀, a₀) = Σ_{m_A(a) = a₀} E(j_X x₀, a)`, and the same for Bob, with the same space and
+   vector. Sums of orthogonal projections of one measurement are projections, and they commute
+   with Bob's. For one `x₀` the classes `m_A = a₀` partition `A`, so the new projections are
+   orthogonal to each other and have sum 1.
 3. If `C_q ⊆ C` for the large scenario, then `π(C)` contains the small `C_q`: from a small
    strategy make a large one with `E(x, a) = Σ_{k_A(a₀) = a} E₀(σ_X x, a₀)`, which is `E₀(σ_X x, a₀)`
-   if `a = k_A(a₀)` and `0` if `a` is not in the image of `k_A`. Its table is in `C_q ⊆ C`, and
+   if `a = k_A(a₀)` and `0` if `a` is not in the image of `k_A`, and the same for Bob, with the
+   same spaces and vector. Its table is in `C_q ⊆ C`, and
    `π` sends it back to the small table, because `σ_X j_X = id` and `m_A k_A = id`.
 
 So a semialgebraic `C` between `C_q` and `C_qc` in the large scenario would give the
@@ -232,8 +242,13 @@ first two. Fix one setting for each other party, and map a table to the two-part
 first two parties in which the other parties have these settings and their outcomes are summed
 over. This map is linear, sends `C_qc` into the two-party `C_qc`, and its image of every set
 containing `C_q` contains the two-party `C_q` (give the other parties the space `ℂ` and the
-measurement that always answers a fixed outcome). So the two-party statement gives the statement
-for all parties. ∎
+measurement that always answers a fixed outcome). Renaming parties, settings or outcomes keeps
+`C_q`, `C_qc` and semialgebraic sets. So the two-party statement gives the statement for all
+parties.
+
+For `C_qa` with more than two parties there is an argument that does not use `C_qa ⊆ C_qc` for
+that number of parties. The map is continuous and sends `C_q` into the two-party `C_q`, so it sends
+`C_qa` to a set between the two-party `C_q` and the two-party `C_qa ⊆ C_qc`. ∎
 
 ## The Lean proof
 
@@ -271,7 +286,8 @@ Lemma R. The Lean statement of Lemma E' produces the four projections as a famil
 `Fin 4`. And for more than two parties the Lean does not prove `C_qa ⊆ C_qc`: the map in the proof
 of Theorem C sends `C_q` into the two-party `C_q` (`OQP34.image_dropParties_cq_subset`), so by
 continuity it sends `C_qa` into the two-party `C_qa`, which lies in the two-party `C_qc`
-(`OQP34.image_dropParties_cqa_subset`).
+(`OQP34.image_dropParties_cqa_subset`). The two Lean statements with `_closure` are for sets of
+settings and outcomes in `Type`.
 
 ## What is used from earlier work
 

@@ -12,8 +12,9 @@ and two outcomes per party (Tsirelson, Masanes). It is not when two parties have
 settings and 2 outcomes each ([Gao, Ji and Liu](https://arxiv.org/abs/2609.18865)) or at least 3
 settings and 3 outcomes each ([Z. Blore](https://github.com/zblore/oqp34-lean), Lean proof).
 
-This project proves in Lean 4 that the answer is also no in the two smallest scenarios that were
-left, and in every larger one. All theorems are in the namespace `OpenQuantumProblem34`.
+This project proves in Lean 4 that the answer is also no for two parties with 3 settings and 2
+outcomes each, or with 2 settings and 3 outcomes each, and in every larger scenario. All theorems
+are in the namespace `OpenQuantumProblem34`.
 
 | Theorem | Meaning |
 | --- | --- |

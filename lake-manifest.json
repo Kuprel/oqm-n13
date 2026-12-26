@@ -123,7 +123,7 @@
    "configFile": "lakefile.toml"
   }
  ],
- "name": "oqp34-small-scenarios",
+ "name": "OQP34Small",
  "lakeDir": ".lake",
  "fixedToolchain": false
 }
