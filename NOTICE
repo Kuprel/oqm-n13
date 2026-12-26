@@ -1,4 +1,4 @@
-oqp34-small-scenarios
+oqm-n13
 Copyright 2026 Brett Kuprel
 
 This product is built on oqp34-lean by Zayn Blore, repository https://github.com/zblore/oqp34-lean
@@ -20,12 +20,16 @@ the documents of oqp34-lean are not included:
 - OQP34/PaperLib/ApproxSubsetCommuting.lean: its two Tau Ceti imports replaced by the two files
   under OQP34X/Vendor/ named below; three proof lines adapted to Mathlib v4.38.0-rc2.
 - OQP34/PaperLib/Intervals.lean: one Tau Ceti import replaced by three imports.
-- OQP34/Realisation.lean: the part on entrywise conjugation and the maximally entangled state was
-  moved to the new file OQP34/MaxEnt.lean, with the proofs unchanged. There
+- OQP34/Realisation.lean: the part on entrywise conjugation and the maximally entangled state, and
+  the lemma isStarProjection_map, were moved to the new file OQP34/MaxEnt.lean, with the proofs
+  unchanged. There
   isCompletePVMSystem_conjHom is stated for any setting and outcome types.
 
 So the sentence "their proofs and docstrings are unchanged" of the oqp34-lean notice below holds
 for the PaperLib copies as distributed in oqp34-lean. Two of them were changed here, as listed.
+
+The files lakefile.toml, comparator.json, .gitignore and .github/workflows/palomar-preflight.yml
+follow those of oqp34-lean.
 
 New files of this project. Each says in its header what it copies or adapts and what is new:
 
@@ -104,10 +108,14 @@ under the Apache License 2.0:
   (from FormalConjecturesForMathlib/Algebra/MvPolynomial/Semialgebraic.lean) and the definitions
   of the namespace OpenQuantumProblem34
   (from FormalConjectures/OpenQuantumProblems/34.lean), unchanged. The import is replaced by
-  Mathlib, the module docstrings are new, and the theorems of that file are left out. The
-  statements of Challenge.lean are new. Two of them are the negations of the statements
-  oqp_34.variants.three_settings_two_outcomes and oqp_34.variants.two_settings_three_outcomes of
-  that file, and they carry the same names.
+  Mathlib and the module docstrings are new.
+- Challenge.lean and Solution.lean: the statement oqp_34.variants.four_binary_settings, copied
+  unchanged. Two statements are the negations of oqp_34.variants.three_settings_two_outcomes and
+  oqp_34.variants.two_settings_three_outcomes of that file and carry the same names. The statements
+  oqp_34.variants.at_least_three_settings and oqp_34.variants.at_least_three_outcomes, with their
+  closure forms, are adapted from its oqp_34.variants.many_parties and
+  oqp_34.variants.many_parties_closure, and the two statements with _between from its
+  oqp_34.variants.three_settings_three_outcomes. Its other statements are left out.
 
 This product depends on Mathlib (https://github.com/leanprover-community/mathlib4) and on Tau
 Ceti (https://github.com/TauCetiProject/TauCeti), both under the Apache License 2.0.

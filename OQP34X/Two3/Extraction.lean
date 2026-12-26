@@ -2,7 +2,17 @@
 Adapted from `OQP34/Extraction.lean` of Zayn Blore's oqp34-lean
 (Copyright (c) 2026 Zayn Blore, released under the Apache License 2.0), which in turn adapts
 `ExactSlice.lean` of Google DeepMind's formalization of Gao, Ji and Liu, arXiv:2609.18865
-(google-deepmind/formal-papers-2026, Apache License 2.0).
+(google-deepmind/formal-papers-2026, commit 74af66e, Apache License 2.0). That formalization
+carries this notice:
+
+   Source paper attribution (adapted work):
+   Adapted (AI-generated Lean 4 formalization) from: Minbo Gao, Zhengfeng Ji, Chenghua Liu,
+   "Quantum Behaviors Are Not Semialgebraic", arXiv:2609.18865 (v1),
+   https://arxiv.org/abs/2609.18865. Original paper copyright (c) 2026 the author(s), licensed
+   under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without warranties
+   (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical
+   statements and proofs translated and formalized in Lean 4; no endorsement by the original
+   authors is implied.
 
 What is new: the helper lemmas (`bobWordOp`, `commute_bobWordOp`, `weightedOp`, its cubic
 identity) are restated for an arbitrary setting type; synchrony is used at the setting pair

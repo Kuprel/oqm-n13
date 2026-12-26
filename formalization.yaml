@@ -11,16 +11,16 @@ project:
     Problem 34 of the IQOQI Vienna list asks whether Cqa is semialgebraic in every scenario. It was
     known that it is for two settings and two outcomes per party, and that it is not when two
     parties have at least 4 settings and 2 outcomes each (Gao, Ji and Liu, arXiv:2609.18865) or at
-    least 3 settings and 3 outcomes each (Z. Blore, Lean proof). formal-conjectures lists the two
-    smallest remaining two-party scenarios as open: 3 settings with 2 outcomes each, and 2 settings
-    with 3 outcomes each. This project proves in Lean 4 that in both scenarios no set C with Cq
+    least 3 settings and 3 outcomes each (Z. Blore, Lean proof). formal-conjectures lists two further
+    two-party scenarios as open: 3 settings with 2 outcomes each, and 2 settings with 3 outcomes
+    each. This project proves in Lean 4 that in both scenarios no set C with Cq
     contained in C and C contained in Cqc is semialgebraic; in particular Cqa is not. It proves the
     same for any number of parties, at least two, when two of them have at least 3 settings and 2
     outcomes each, or at least 2 settings and 3 outcomes each. The earlier proofs test tables that
     are synchronous at every setting. Here synchrony is asked at some pairs of settings only, and
     one measurement of Bob that is not synchronised supplies the operator that was missing. The
-    proof uses Blore's library, ported to Lean 4.38, the classification of sums of four projections
-    from the Lean formalization of the paper of Gao, Ji and Liu, and the Tarski-Seidenberg theorem
+    proof uses Blore's library, ported to Lean 4.38, the list of the possible scalar sums of four
+    projections from the Lean formalization of the paper of Gao, Ji and Liu, and the Tarski-Seidenberg theorem
     from the Tau Ceti library. Searches on 25 December 2026 found no earlier answer for either
     scenario; that is a search result with the limits given in the README, and no one working in
     the field has confirmed it. The written proof and all new Lean code were produced by AI
@@ -35,14 +35,15 @@ sources:
   - title: "Quantum correlations with three binary or two ternary measurements are not semialgebraic: the written proof"
     authors:
       - "Brett Kuprel"
-    id: "https://github.com/Kuprel/oqp34-small-scenarios"
+    id: "https://github.com/Kuprel/oqm-n13"
     type: "other"
     location: "PROOF.md in this repository, Theorems A, B and C."
     relationship: "formalizes"
     author_endorsement: "participated"
     note: >-
       The written proof that the Lean follows; there is no paper. It was written by AI (Claude) in
-      this project and read by AI referees, not by a human. Theorems A and
+      this project. AI referees read a draft of the argument, and an AI audit compared the text with
+      the Lean. No human has read it. Theorems A and
       B, for the two base scenarios, are first presented in this repository, as far as the searches
       named in the README show. Theorem C is the step to more settings, outcomes and parties; the
       Lean proves it in OQP34X/General.lean with the proofs of the earlier library.
@@ -71,8 +72,10 @@ sources:
       questions, in the form IsSemialgebraicTables (Cqa ..), and says that no answer is known. The
       definitions of Challenge.lean are copied from it. Two of the statements proved here are the
       negations of these two questions. One, oqp_34.variants.four_binary_settings, is copied from
-      the file, where it is marked solved. The other six are not in the file. The file has no
-      proofs.
+      the file, where it is marked solved. The other six are not in the file; four of them are adapted
+      from its statements many_parties and many_parties_closure. The file proves none of its research
+      statements. It is in the form that Z. Blore contributed with the result for 3 settings and 3
+      outcomes (pull request 11058). It uses Lean 4.36.0 and Mathlib v4.36.0.
   - title: "Quantum Behaviors Are Not Semialgebraic"
     authors:
       - "Minbo Gao"
@@ -88,7 +91,7 @@ sources:
       settings and at least 2 outcomes. The method here is theirs: a test polynomial, synchronous
       tables and the Tarski-Seidenberg theorem. The difference is that they ask for synchrony at
       every setting, and here it is asked at some pairs of settings only, so that one measurement of
-      Bob can take the place of the fourth projection. The classification of sums of four
+      Bob can take the place of the fourth projection. The list of the possible scalar sums of four
       projections and the explicit matrices are taken from the Lean formalization of this paper
       (see related_formalizations). Their result for four binary settings, as formal-conjectures
       states it, is a case of the theorems proved here; the proof here reaches it through the
@@ -105,7 +108,7 @@ sources:
     author_endorsement: "not-contacted"
     note: >-
       The case of at least 3 settings and 3 outcomes. The proof here for 2 settings and 3 outcomes
-      uses its operator theory unchanged: for three operators with spectrum in {0, 1, 2} whose sum
+      uses its Lean proofs of a classical result unchanged: for three operators with spectrum in {0, 1, 2} whose sum
       is a scalar, the scalar is rational, and the values 3 - 1/m occur. The test is changed:
       synchrony at one pair of settings, and Bob's second measurement as the third operator. Both
       new proofs follow its outline (test polynomial, closed span of Bob-words, projection to the
@@ -168,13 +171,13 @@ related_formalizations:
     relationship: "adapts"
     note: >-
       Lean formalization of the paper of Gao, Ji and Liu. OQP34X/Three2/FourProjections.lean is a
-      cut-down copy of its file FourProjections.lean: the classification of sums of four projections
-      and the explicit matrices. One proof step was replaced and three declarations were added. Its
+      cut-down copy of its file FourProjections.lean: the list of the possible scalar sums of four
+      projections and the explicit matrices. One proof step was replaced and three declarations were added. Its
       theorems about four settings are not used.
   - id: "https://github.com/google-deepmind/formal-papers/tree/73c76b4ba5589d4214cc55baeacc7d3984d29c86"
     relationship: "adapts"
     note: >-
-      PaperLib. zblore/oqp34-lean copies four of its files, with only the declarations it uses, into
+      PaperLib. zblore/oqp34-lean has four files with declarations copied from it, in
       OQP34/PaperLib/: the two-party sets C_q, C_qa and C_qc, the inclusion of C_qa in C_qc, the
       spectrum of a sum of two projections, and one-variable semialgebraic sets. Two of these copies
       were edited here for the port.
@@ -189,8 +192,8 @@ related_formalizations:
     relationship: "independent"
     note: >-
       Another Lean formalization of the paper of Gao, Ji and Liu, with its own definitions. It is
-      not used here and was not read for this metadata; it is listed because the two earlier
-      projects list it.
+      not used here and was not read for this metadata; it is listed because
+      zblore/oqp34-lean and the formal-conjectures file list it.
   - id: "https://github.com/Kuprel/fc-proofs/tree/main/oqp34-two-binary-settings"
     relationship: "independent"
     note: >-
@@ -311,18 +314,23 @@ fidelity:
     notation p(a,b|x,y); the Lean proves them for the two-party sets of the earlier library and
     passes to the definitions of formal-conjectures with two parties in OQP34X/Bridge.lean. Open
     Quantum Problem 34 is posed for general measurements and density operators; the Lean uses
-    projective measurements and unit vectors.
+    projective measurements and unit vectors. The problem page asks for a finite list of polynomial
+    inequalities; here, as in the formal-conjectures file, semialgebraic means a finite Boolean
+    combination, which is weaker, so the negative answers hold for both forms. The definitions are
+    compiled here with Mathlib v4.38.0-rc2. formal-conjectures at that commit uses Mathlib v4.36.0,
+    and the theorems were not compiled with that version.
 
 review:
   status: "self-assessed"
   reviewers: []
   notes: >-
-    Checks by AI only: a build of every module with Lean 4.38.0-rc2 and warnings as errors, axiom
+    Checks by AI only: a build of every module with Lean 4.38.0-rc2, with warnings as errors for all
+    but Challenge, which warns for its nine sorry; axiom
     checks of the nine theorems, a kernel replay with con-ron and one with Lean's own checker, a
     comparison of the statements and of every constant they use between Challenge and Solution, a
-    text comparison of the copied definitions with the formal-conjectures file, AI referees of the
-    written proof with numerical tests, AI audits of the Lean statements, and two searches for
-    earlier answers. No human review is claimed.
+    text comparison of the copied definitions with the formal-conjectures file, one AI referee per
+    base scenario for a draft of the argument, with numerical tests, an AI comparison of PROOF.md
+    with the Lean, AI audits of the Lean statements, and two searches for earlier answers. No human review is claimed.
 
 alignment:
   namespace: "OpenQuantumProblem34"

@@ -3,8 +3,8 @@
 This file is the written proof. Theorems A, B and C and every lemma in their proofs are also proved
 in Lean 4 (v4.38.0-rc2), and the Lean kernel has checked the proofs; the section "The Lean proof"
 says where each step is. What the text quotes as known from earlier work is not part of the Lean
-proof. The written proof was produced with an AI system (Claude). AI referees have read it. No
-human has read it yet.
+proof. The written proof was produced with an AI system (Claude). AI referees read a draft of the
+argument, and an AI audit compared this file with the Lean. No human has read it yet.
 
 ## Statement
 
@@ -213,8 +213,9 @@ Proof. There are four real symmetric idempotent `m × m` matrices `R_0, …, R_3
 
 **Two parties, larger alphabets.** Let the small scenario have settings `X₀`, `Y₀` and outcomes
 `A₀`, `B₀`, all nonempty, and the large one `X`, `Y`, `A`, `B`, each set at least as large. Choose
-injections `j_X : X₀ → X`, `j_Y : Y₀ → Y`, `k_A : A₀ → A`, `k_B : B₀ → B` and left inverses
-`σ_X`, `σ_Y`, `m_A`, `m_B` (so `σ_X j_X = id`, and so on). Define a map `π` from large tables to small tables:
+injections `j_X : X₀ → X`, `j_Y : Y₀ → Y`, `k_A : A₀ → A`, `k_B : B₀ → B` and left inverses `σ_X`,
+`σ_Y`, `m_A`, `m_B` (so `σ_X j_X = id`, and so on). Define a map `π` from large tables to small
+tables:
 
     (π p)(a₀, b₀ | x₀, y₀) = Σ_{m_A(a) = a₀, m_B(b) = b₀} p(a, b | j_X x₀, j_Y y₀).
 
@@ -270,7 +271,7 @@ tables copied from formal-conjectures. Only the axioms `propext`, `Classical.cho
 | Lemma R | `OQP34X.ladder_mem_gammaSet23_cq` (`OQP34X/Two3/Realisation.lean`), from `OQP34.finFamilyExists_ladder` |
 | End of the proof of A | `OQP34X.gammaSet23_finite` (`OQP34X/Two3/Witness.lean`) |
 | Conditions (S0), (S1), `G`, `Γ(C)` | `OQP34X.IsSync0011`, `OQP34X.witnessF32`, `OQP34X.gammaSet32` (`OQP34X/Three2/Witness.lean`) |
-| Lemma S | `OQP34X.Three2.proj_apply_eq_of_sync` (`OQP34X/Three2/Extraction.lean`); for Theorem A it is proved inside `OQP34X.exists_gammaTriple_of_mem_gammaSet23_cqc`. The Lean statements of Lemmas V and V' take its conclusion as a hypothesis |
+| Lemma S | `OQP34X.Three2.proj_apply_eq_of_sync` (`OQP34X/Three2/Extraction.lean`); for Theorem A it is proved inside `OQP34X.exists_gammaTriple_of_mem_gammaSet23_cqc`. The Lean statement of Lemma V' takes its conclusion as a hypothesis, and that of Lemma V a consequence of it |
 | Lemma V' | `OQP34X.norm_sq_eq_witnessF32` (`OQP34X/Three2/Extraction.lean`) |
 | Lemma E' | `OQP34X.exists_four_projections_of_mem_gammaSet32_cqc` |
 | Lemma Q' | `OQP34X.mem_krsParameterSet_of_sum_four_projections`, `OQP34X.four_projections_sum_rational` (`OQP34X/Three2/FourProjections.lean`), used in `OQP34X.gammaSet32_cqc_rational` |
@@ -313,7 +314,8 @@ closed span.
 
 ## Checks
 
-* Lean: every file compiles with warnings treated as errors; the nine statements depend only on
+* Lean: every file but `Challenge.lean` compiles with warnings treated as errors, and
+  `Challenge.lean` warns only for its nine `sorry`; the nine statements depend only on
   the axioms `propext`, `Classical.choice` and `Quot.sound`; the statements and every definition
   they use agree between `Challenge.lean` and the solution; the definitions are character for
   character those of formal-conjectures at commit `15bd5c6`; the proofs were replayed with the

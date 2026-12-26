@@ -30,7 +30,7 @@ Open Quantum Problem 34 of the IQOQI Vienna list asks whether `Cqa` is semialgeb
 scenario. It is for two settings and two outcomes per party. It is not when two parties have at
 least 4 settings and 2 outcomes each (M. Gao, Z. Ji and C. Liu, arXiv:2609.18865) or at least 3
 settings and 3 outcomes each (Z. Blore, repository zblore/oqp34-lean). The first four statements
-here are about the two smallest scenarios that these results leave open:
+here are about two scenarios that these results leave open:
 
 * `oqp_34.variants.three_settings_two_outcomes_between`: for two parties with 3 settings and 2
   outcomes each, no set of tables between `Cq` and `Cqc` is semialgebraic.
@@ -70,7 +70,9 @@ formalised.
 The definitions are copied from `FormalConjectures/OpenQuantumProblems/34.lean` and
 `FormalConjecturesForMathlib/Algebra/MvPolynomial/Semialgebraic.lean` of Google DeepMind's
 formal-conjectures repository at commit `15bd5c6`. Changes: the import is replaced by `Mathlib`;
-this docstring replaces the original one; the theorems of that file are left out.
+this docstring replaces the original one; the theorems of that file are left out, except
+that the statement of `oqp_34.variants.four_binary_settings` is copied and the statements for more
+parties are adapted from its `oqp_34.variants.many_parties` and `many_parties_closure`.
 
 Each `sorry` marks a statement to be proved; it is not a proof.
 -/

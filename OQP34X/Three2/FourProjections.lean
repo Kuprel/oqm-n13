@@ -15,8 +15,11 @@ The file copied from carries this notice, kept here:
    statements and proofs translated and formalized in Lean 4; no endorsement by the original
    authors is implied. See README.md.
 
+(The README.md meant there is that of the formalization.)
+
 Changes made to the copied file:
 
+* the module docstring is new;
 * moved to the namespace `OQP34X`; imports reduced to Mathlib and `OQP34.PaperLib.WeylCriterion`;
 * `Input4` (from `Models.lean`) and `discreteAlpha`, `discreteAlpha_def`, `discreteAlpha_mem_Ioo`
   (from `QuadraticCurve.lean`) are inlined, with their docstrings and proofs unchanged;
@@ -474,7 +477,7 @@ theorem exists_four_real_projections_fin {m : ℕ} (hm : 3 ≤ m) :
 
 end Construction
 
-/-! ### 4. Complete KRS Scalar-Sum Classification -/
+/-! ### 4. The possible scalar sums (the necessity half of the KRS classification) -/
 
 section KRSClassification
 

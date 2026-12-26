@@ -31,8 +31,10 @@ are in the namespace `OpenQuantumProblem34`.
 With the known answer for two settings and two outcomes, this settles the question for two parties
 that have the same number of settings and the same number of outcomes: `Cqa` is semialgebraic
 exactly when there are at most two settings and at most two outcomes, or only one setting, or only
-one outcome. With one setting or one outcome the set is a polytope; that case is not formalised
-here.
+one outcome. The positive half is not formalised here: two settings and two outcomes is the cited
+result, and with one setting or one outcome the set is a polytope. The problem page asks for a
+finite list of polynomial inequalities. A set given by such a list is semialgebraic, so the
+negative answers hold for that form too.
 
 ## Relation to formal-conjectures
 
@@ -51,8 +53,12 @@ oqp_34.variants.two_settings_three_outcomes :
 
 The answer to both is no. The theorems of these two names here state the negation,
 `¬ IsSemialgebraicTables (Cqa ..)`. The statement `oqp_34.variants.four_binary_settings` is copied
-from that file, where it is marked solved and has no Lean proof. The other six statements are not
-in that file.
+from that file, where it is marked solved and has no Lean proof with these definitions. The other
+six statements are not in that file; four of them are adapted from its `many_parties` statements.
+
+formal-conjectures at that commit uses Lean 4.36.0 and Mathlib v4.36.0. Here the same text is
+compiled with Lean 4.38.0-rc2 and Mathlib v4.38.0-rc2. The theorems were not compiled with the
+versions of formal-conjectures.
 
 Two files hold the copied definitions: `Challenge.lean`, with the statements and no proofs, and
 `OQP34X/Statement.lean`, which `Solution.lean` imports.
@@ -79,19 +85,21 @@ The steps, for 2 settings and 3 outcomes (`OQP34X/Two3/`) and for 3 settings and
 
 1. `Witness.lean`: a polynomial `F(p, γ)` in the entries of a table `p` and a real number `γ`. For a
    commuting-operator strategy whose table is synchronous at the chosen pairs of settings,
-   `F(p, γ) = ‖(S − γ)ψ‖²`, where `S` is a sum of operators of Alice and one operator of Bob.
+   `F(p, γ) = ‖(S − γ)ψ‖²` (proved in `Extraction.lean`), where `S` is a sum of operators of Alice
+   and one operator of Bob.
    `Γ(C)` is the set of `γ` for which some table in `C` is synchronous at those pairs and has
    `F(p, γ) = 0`.
 2. `Extraction.lean`: if `γ` is in `Γ(Cqc)`, some nonzero Hilbert space carries three self-adjoint
    operators with spectrum in `{0, 1, 2}` and sum `γ` (first scenario), or four projections with sum
    `γ` (second scenario).
-3. Such a `γ` is rational. First scenario: Blore's lemma, `OQP34/Rationality.lean`. Second scenario:
+3. Such a `γ` is rational. First scenario: a classical lemma, in Blore's Lean proof,
+   `OQP34/Rationality.lean`. Second scenario:
    the list of the possible sums of four projections, a theorem of Kruglyak, Rabanovich and
    Samoilenko, taken in Lean from the formalization of Gao, Ji and Liu
    (`OQP34X/Three2/FourProjections.lean`).
-4. `Realisation.lean`: `Γ(Cq)` contains `3 − 1/m` for every `m ≥ 1` (first scenario, Blore's
-   ladder) or `2 − 2/m` for every `m ≥ 3` (second scenario, explicit matrices). The strategies use
-   the maximally entangled state.
+4. `Realisation.lean`: `Γ(Cq)` contains `3 − 1/m` for every `m ≥ 1` (first scenario, a classical
+   construction in Blore's Lean proof) or `2 − 2/m` for every `m ≥ 3` (second scenario, explicit
+   matrices). The strategies use the maximally entangled state.
 5. `Theorem.lean`: let `C` be semialgebraic with `Cq ⊆ C ⊆ Cqc`. Then `Γ(C)` is semialgebraic by the
    Tarski–Seidenberg theorem, imported from the [Tau Ceti](https://github.com/TauCetiProject/TauCeti)
    library. So it is a finite union of points and intervals. It lies in `ℚ`, so it is finite. But it
@@ -100,7 +108,9 @@ The steps, for 2 settings and 3 outcomes (`OQP34X/Two3/`) and for 3 settings and
    library to the definitions of formal-conjectures, to larger sets of settings and outcomes, and to
    more parties. These steps use Blore's proofs with the two-party theorem as a hypothesis.
 
-The folder `OQP34/` is Blore's library, ported to Lean 4.38.0-rc2. `OQP34X/Vendor/` holds seven
+The folder `OQP34/` is Blore's library, ported to Lean 4.38.0-rc2. The lemma numbers in its comments
+are those of
+[his `PROOF.md`](https://github.com/zblore/oqp34-lean/blob/d991cc4e8455b649a28aba074c483db08861b991/PROOF.md). `OQP34X/Vendor/` holds seven
 declarations copied from an older revision of Tau Ceti.
 
 ## Earlier work used
@@ -118,7 +128,7 @@ declarations copied from an older revision of Tau Ceti.
   [google-deepmind/formal-papers-2026](https://github.com/google-deepmind/formal-papers-2026/tree/74af66e0efa81b88015ad1a417c9749fe05e2636/arxiv/2609.18865),
   Apache-2.0, with its attribution notice for the paper, which is under CC BY 4.0. `NOTICE` keeps
   that notice. `OQP34X/Three2/FourProjections.lean` is a cut-down copy of one of its files. Blore's
-  library adapts further parts of it, and copies four files of PaperLib
+  library adapts further parts of it, and has four files with declarations from PaperLib
   ([google-deepmind/formal-papers](https://github.com/google-deepmind/formal-papers), Apache-2.0).
 - **[Tau Ceti](https://github.com/TauCetiProject/TauCeti)**, Apache-2.0: semialgebraic sets and the
   Tarski–Seidenberg theorem, as a dependency.
@@ -140,8 +150,10 @@ declarations copied from an older revision of Tau Ceti.
 - The proof gives no description of the sets.
 - The written proof and all new Lean code were written by an AI (Claude). No human has read them.
   The Lean kernel checks the proofs. `Challenge.lean` holds the definitions and statements to read.
+- Ozawa ([arXiv:1212.1700](https://arxiv.org/abs/1212.1700), Section 20) expected, without proof,
+  that the two-party sets are not semialgebraic beyond two settings and two outcomes.
 - That the result is new rests on two lists and on searches. formal-conjectures lists the two base
-  scenarios as open. The catalogue
+  scenarios as open, in the file that Blore contributed with his result. The catalogue
   [jpbruneton/open_quantum_problems](https://github.com/jpbruneton/open_quantum_problems), entry
   N13, in its review of 22 December 2026, leaves open three binary settings, and two settings with
   three or more outcomes. Two searches on 25 December 2026 (arXiv, the papers that cite Gao, Ji and
